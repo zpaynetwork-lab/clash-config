@@ -1,0 +1,36 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+proxies:
+  - name: trojan-linbeivpn
+    type: trojan
+    server: linbeivpn.com
+    port: 443
+    password: "kKnbtfe52M"
+    sni: linbeivpn.com
+    alpn:
+      - h2
+      - http/1.1
+    skip-cert-verify: false
+    udp: true
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - trojan-linbeivpn
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
